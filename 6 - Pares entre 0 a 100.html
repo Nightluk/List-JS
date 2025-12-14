@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Pares entre 0 e 100</title>
+</head>
+
+<body>
+    <h1>Pares entre o 0 e o 100!</h1>
+    <p>Clique em Mostrar para os valores aparecerem:</p>
+    <button onclick="pares()">Mostrar</button>
+    <div class="resultado" id="resultado"></div>
+    </div>
+
+
+    <script>
+        function pares() {
+            const resultado = document.getElementById('resultado');
+            let i;
+            resultado.innerHTML = "";
+            resultado.innerHTML = "0<br>";
+            for (i = 1; i <= 100; i++ ) {
+                i = i + 1;
+              resultado.innerHTML += `${i}<br>`;
+            }
+        }
+    </script>
+
+
+</body>
+
+</html>

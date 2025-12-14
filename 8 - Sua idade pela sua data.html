@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Calcula Idade</title>
+</head>
+
+<body>
+    <h1>Descubra sua idade</h1>
+    <p>Digite o dia do nascimento:</p>
+    <input type="number" id="dia">
+    <p>Digite o mês do nascimento:</p>
+    <input type="number" id="mes">
+    <p>Digite o ano do nascimento:</p>
+    <input type="number" id="ano"><br><br>
+    <button onclick="calcularIdade()">Calcular</button>
+    <div class="resultado" id="resultado"></div>
+
+    <script>
+        function calcularIdade() {
+            const dia = document.getElementById('dia').value;
+            const mes = document.getElementById('mes').value;
+            const ano = document.getElementById('ano').value;
+            const resultado = document.getElementById('resultado');
+
+            if (dia === "" || mes === "" || ano === "") {
+                resultado.textContent = "Por favor, preencha todos os campos.";
+                return;
+            }
+            if (dia > 31) {
+                resultado.textContent = "O dia não pode ser maior que 31.";
+                return;
+            }
+            if (mes > 12) {
+                resultado.textContent = "O mês não pode ser maior que 12.";
+                return;
+            }
+            if (ano > new Date().getFullYear()) {
+                resultado.textContent = "O ano de nascimento não pode ser no futuro.";
+                return;
+            }
+
+            const hoje = new Date(); // professor, se você estiver vendo isso, eu tive que pesquisar na internet como eu fazia isso, e foi muito chato, infelizmente eu pesquisei até na IA, foi onde eu consegui resolver esse problema. 
+            let idade = hoje.getFullYear() - ano;
+            const mesAtual = hoje.getMonth() + 1;
+            const diaAtual = hoje.getDate();
+            if (mesAtual < mes || (mesAtual == mes && diaAtual < dia)) {
+                idade--;
+            }
+            resultado.textContent = `Sua idade é ${idade} anos.`;
+        }
+    </script>
+
+</body>
+
+</html>

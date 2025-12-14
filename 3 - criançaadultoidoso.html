@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Testa Idade</title>
+</head>
+
+<body>
+    <h1>Verifique sua classificação por meio da sua idade!</h1>
+    <p>Digite aqui sua idade em um valor inteiro:</p>
+    <input type="number" id="valor"><br><br>
+    <button onclick="verfiidade()">Testar</button>
+    <div class="resultado" id="resultado"></div>
+    </div>
+
+
+    <script>
+        function verfiidade() {
+            const numero = document.getElementById('valor').value;
+            const resultado = document.getElementById('resultado');
+            if (numero === "") {
+                resultado.textContent = "Por favor, digite um número.";
+                return;
+            }
+            if (numero <= 12) {
+                resultado.textContent = `Você é uma Criança.`;
+            }
+            else if (numero >= 13 && numero <= 17) {
+                resultado.textContent = `Você é um Adolescente.`;
+            }
+            else if (numero >= 18 && numero <= 59) {
+                resultado.textContent = `Você é um Adulto.`;
+            }
+            else if (numero >= 60) {
+                resultado.textContent = `Você é um Idoso.`;
+            }
+        }
+    </script>
+
+
+</body>
+
+</html>

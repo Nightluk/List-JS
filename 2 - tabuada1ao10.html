@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Tabuada</title>
+</head>
+
+<body>
+    <h1>Tabuada do 1 ao 10</h1>
+    <p>Digite aqui um valor para mostrar a sua tabuada:</p>
+    <input type="number" id="valor"><br><br>
+    <button onclick="tabuada()">Testar</button>
+    <div class="resultado" id="resultado"></div>
+    </div>
+
+
+    <script>
+        function tabuada() {
+            const numero = document.getElementById('valor').value;
+            const resultado = document.getElementById('resultado');
+            let i;
+            resultado.innerHTML = "";
+
+            if (numero === "") {
+                resultado.textContent = "Por favor, digite um número.";
+                return;
+            }
+            for (i = 1; i <= 10; i++) {
+                numero * i;
+                resultado.innerHTML += `${numero} x ${i} = ${numero * i}<br>`;
+            }
+        }
+    </script>
+
+
+</body>
+
+</html>

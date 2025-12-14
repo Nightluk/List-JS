@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>C to F and K</title>
+</head>
+
+<body>
+    <h1>Conversor de Celcius para Farenheight e Kelvin</h1>
+    <p>Digite aqui uma temperatura em Celcius:</p>
+    <input type="number" id="celcius"><br><br>
+    <button onclick="conversaotemperatura()">Converter</button>
+    <div class="resultado" id="resultado"></div>
+    </div>
+
+
+    <script>
+        function conversaotemperatura() {
+            const celcius = document.getElementById('celcius').value;
+            const resultado = document.getElementById('resultado');
+            const fahrenheit = (celcius * 9 / 5) + 32;
+            const kelvin = parseFloat(celcius) + 273.15;
+
+            resultado.textContent = `${celcius}°C em fahrenheit é ${fahrenheit}°F e ${celcius}° em kelvin é ${kelvin}°K.`;
+        }
+    </script>
+
+
+</body>
+
+</html>
